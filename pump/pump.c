@@ -7,9 +7,7 @@
 #define PUMP_PIN         (GPIO0)
 
 void pump_init(void){
-    // Setup system clock
-    rcc_clock_setup_pll(&rcc_hsi_configs[RCC_CLOCK_3V3_84MHZ]); // set system clock
-
+    // System clock has been enabled in main
     // setup GPIO
     rcc_periph_clock_enable(PUMP_RCC_PORT);
     gpio_mode_setup(PUMP_PORT, GPIO_MODE_OUTPUT, GPIO_PUPD_NONE, PUMP_PIN);
