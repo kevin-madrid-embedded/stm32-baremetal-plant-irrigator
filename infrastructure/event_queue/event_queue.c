@@ -27,7 +27,10 @@ bool queue_push(EventQueue_t *queue, Events_t in){
     if(queue->Full != 0)return false;
 
     queue->Buffer[queue->Head] = in; 
-    queue->Head = (queue->Head + 1) % queue->Elements;
+    if(queue->Elements != 0)
+        queue->Head = (queue->Head + 1) % queue->Elements;
+    else
+        queue->Head = (queue->Head + 1) % 1;
     if(queue->Head == queue->Tail){
         queue->Full = 1; 
     }
@@ -42,7 +45,11 @@ bool queue_pop(EventQueue_t *queue, Events_t *out){
     Events_t *output = out;
 
     *output = queue->Buffer[queue->Tail];
-    queue->Tail = (queue->Tail +1)% queue->Elements;//If(Tail+1 == Elements)tail = 0; else tail++;
+
+    if(queue->Elements != 0)
+        queue->Tail = (queue->Tail +1)% queue->Elements;//If(Tail+1 == Elements)tail = 0; else tail++;
+    else
+        queue->Tail = (queue->Tail +1)% 1;
     if(queue->Tail == queue->Head){
         queue->Empty = 1; 
     }
