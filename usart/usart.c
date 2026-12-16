@@ -11,10 +11,8 @@ static void uart_putc(char c);
 static void uart_puts(const char *str);
 
 static void clock_setup(void)
-{
-    /* Set system clock to 84 MHz using the internal oscillator (HSI) */
-    rcc_clock_setup_pll(&rcc_hsi_configs[RCC_CLOCK_3V3_84MHZ]);
-
+{   
+    //System clock has been enabled in main
     /* Enable peripheral clocks for GPIOA and USART2 */
     rcc_periph_clock_enable(RCC_GPIOA);
     rcc_periph_clock_enable(RCC_USART2);

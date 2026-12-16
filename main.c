@@ -12,6 +12,9 @@
 int main(void){
     SYSTEM_CONTEXT_T sys;
     sys.current_state = STATE_INIT;
+    
+    rcc_clock_setup_pll(&rcc_hsi_configs[RCC_CLOCK_3V3_84MHZ]);
+
     action_hardware_init();
 
     while(1){

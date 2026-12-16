@@ -25,8 +25,6 @@ static void delay_cycles(uint32_t cycles)
 }
 
 void led_init(void){
-    // Setup system clock
-    rcc_clock_setup_pll(&rcc_hsi_configs[RCC_CLOCK_3V3_84MHZ]); // set system clock
 
     // setup GPIO
     rcc_periph_clock_enable(LED_RCC_PORT);
